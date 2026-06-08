@@ -2,7 +2,6 @@ package entities;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.hibernate.annotations.Check;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -14,7 +13,6 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
-@Check(constraints = "cost>=0")
 public class Order {
 
     @Id
@@ -25,7 +23,7 @@ public class Order {
     @Column(name="date", nullable=false)
     private LocalDate date;
 
-    @Column(name="cost", nullable=false)
+    @Column(name = "cost", columnDefinition = "DECIMAL(10,2) CHECK (cost >= 0)", nullable=false)
     private double cost;
 
     @ManyToMany(fetch=FetchType.EAGER)

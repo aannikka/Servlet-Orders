@@ -3,7 +3,6 @@ package entities;
 import jakarta.persistence.*;
 import jakarta.persistence.Entity;
 import lombok.*;
-import org.hibernate.annotations.Check;
 
 @Entity
 @Table(name="products")
@@ -12,7 +11,6 @@ import org.hibernate.annotations.Check;
 @Getter
 @Setter
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
-@Check(constraints = "cost>=0")
 public class Product {
 
     @Id
@@ -23,6 +21,6 @@ public class Product {
     @Column(name="name", nullable=false)
     private String name;
 
-    @Column(name="cost", nullable=false)
+    @Column(name = "cost", columnDefinition = "DECIMAL(10,2) CHECK (cost >= 0)", nullable=false)
     private double cost;
 }
